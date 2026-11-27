@@ -78,7 +78,7 @@ export interface Booking {
   price: number | null;
   customer_name: string;
   customer_phone: string;
-  customer_email: string;
+  customer_email: string | null;
   customer_note: string | null;
   source: BookingSource;
   internal_note: string | null;

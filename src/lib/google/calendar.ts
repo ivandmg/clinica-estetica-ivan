@@ -14,7 +14,7 @@ const API = "https://www.googleapis.com/calendar/v3/calendars";
 
 interface SyncBooking {
   id: string;
-  customer_email: string;
+  customer_email: string | null;
   customer_name: string;
   google_event_id: string | null;
 }
@@ -26,7 +26,9 @@ function eventBody(event: CalendarEventInput, booking: SyncBooking, colorId?: st
     location: event.location,
     start: { dateTime: event.start.toISOString(), timeZone: siteConfig.timeZone },
     end: { dateTime: event.end.toISOString(), timeZone: siteConfig.timeZone },
-    attendees: [{ email: booking.customer_email, displayName: booking.customer_name }],
+    attendees: booking.customer_email
+      ? [{ email: booking.customer_email, displayName: booking.customer_name }]
+      : [],
     reminders: {
       useDefault: false,
       overrides: [

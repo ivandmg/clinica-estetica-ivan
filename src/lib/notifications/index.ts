@@ -47,7 +47,7 @@ function toEmailBooking(b: BookingDetails): EmailBooking {
     price: b.price === null ? null : Number(b.price),
     customerName: b.customer_name,
     customerPhone: b.customer_phone,
-    customerEmail: b.customer_email,
+    customerEmail: b.customer_email ?? "—",
     customerNote: b.customer_note,
     source: b.source,
   };
@@ -79,7 +79,7 @@ async function renderBookingEmail(
   switch (type) {
     case "booking_confirmed_customer":
       return {
-        to: booking.customer_email,
+        to: booking.customer_email ?? "",
         email: customerConfirmedEmail(b, business, links, content.booking.cancellation_policy),
         attachments: [ics("PUBLISH")],
       };
@@ -87,7 +87,7 @@ async function renderBookingEmail(
       return { to: managerEmail(), email: managerNewBookingEmail(b, business, links) };
     case "booking_cancelled_customer":
       return {
-        to: booking.customer_email,
+        to: booking.customer_email ?? "",
         email: customerCancelledEmail(b, business, payload.by ?? "manager", payload.reason),
         attachments: [ics("CANCEL", sequence)],
       };
@@ -95,12 +95,12 @@ async function renderBookingEmail(
       return { to: managerEmail(), email: managerCancelledEmail(b, business, payload.by ?? "customer", links) };
     case "booking_rescheduled_customer":
       return {
-        to: booking.customer_email,
+        to: booking.customer_email ?? "",
         email: customerRescheduledEmail(b, business, payload.previousStart ?? booking.starts_at, links),
         attachments: [ics("PUBLISH", sequence)],
       };
     case "booking_reminder_customer":
-      return { to: booking.customer_email, email: customerReminderEmail(b, business, links) };
+      return { to: booking.customer_email ?? "", email: customerReminderEmail(b, business, links) };
   }
 }
 
@@ -117,6 +117,8 @@ export async function sendBookingEmail(
   const db = createAdminClient();
   const booking = await getBookingById(bookingId);
   if (!booking) return false;
+  // Reservas manuales sin correo: no hay a quién enviar al cliente
+  if (type.endsWith("_customer") && !booking.customer_email) return false;
 
   let rendered: Awaited<ReturnType<typeof renderBookingEmail>>;
   try {

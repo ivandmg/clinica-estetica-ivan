@@ -36,7 +36,7 @@ export interface CreateBookingParams {
   treatmentId: string;
   professionalId: string | "any";
   start: Date;
-  customer: { name: string; phone: string; email: string; note: string | null };
+  customer: { name: string; phone: string; email: string | null; note: string | null };
   source: "web" | "manual";
   ipHash?: string | null;
   internalNote?: string | null;
@@ -85,7 +85,11 @@ export async function createBooking(params: CreateBookingParams): Promise<{ book
       .from("bookings")
       .select("id", { count: "exact", head: true })
       .gte("created_at", todayStart)
-      .or(`customer_phone.eq."${params.customer.phone}",customer_email.eq."${params.customer.email}"`);
+      .or(
+        params.customer.email
+          ? `customer_phone.eq."${params.customer.phone}",customer_email.eq."${params.customer.email}"`
+          : `customer_phone.eq."${params.customer.phone}"`,
+      );
     if (error) throw new BookingError("SERVER", "No pudimos verificar tu reserva. Intentá de nuevo.");
     if ((count ?? 0) >= rules.max_daily_bookings_per_contact) {
       throw new BookingError(
@@ -245,4 +249,73 @@ export async function cancelBookingByToken(token: string): Promise<Booking> {
     );
   }
   return cancelBooking(booking.id, "customer");
+}
+
+/**
+ * Reprograma una cita (panel). Verifica disponibilidad salvo `force`; aun
+ * forzando, la base de datos impide superponer citas del mismo profesional.
+ */
+export async function rescheduleBooking(params: {
+  bookingId: string;
+  start: Date;
+  professionalId: string;
+  force?: boolean;
+}): Promise<{ booking: Booking; previousStart: string }> {
+  const db = createAdminClient();
+  const current = await getBookingById(params.bookingId);
+  if (!current) throw new BookingError("NOT_FOUND", "La reserva no existe.");
+  if (current.status === "cancelled") throw new BookingError("INVALID", "No se puede reprogramar una reserva cancelada.");
+  const rules = await getBookingRules();
+
+  if (!params.force) {
+    const { slots } = await getSlotsForDate({
+      professionalIds: [params.professionalId],
+      durationMinutes: current.duration_minutes,
+      date: toLocalDate(params.start),
+      rules,
+      excludeBookingId: current.id,
+      ignoreMinAdvance: true,
+    });
+    if (!slots.some((s) => s.start.getTime() === params.start.getTime())) {
+      throw new BookingError("SLOT_TAKEN", "Ese horario no está disponible para ese profesional.");
+    }
+  }
+
+  const end = new Date(params.start.getTime() + current.duration_minutes * 60_000);
+  const { data, error } = await db
+    .from("bookings")
+    .update({
+      starts_at: params.start.toISOString(),
+      ends_at: end.toISOString(),
+      blocked_until: new Date(end.getTime() + rules.buffer_minutes * 60_000).toISOString(),
+      professional_id: params.professionalId,
+      status: "confirmed",
+      reminder_sent_at: null,
+    })
+    .eq("id", current.id)
+    .select("*")
+    .single();
+  if (error) {
+    if (error.code === EXCLUSION_VIOLATION) {
+      throw new BookingError("SLOT_TAKEN", "Ese horario se superpone con otra cita del mismo profesional.");
+    }
+    throw new BookingError("SERVER", "No se pudo reprogramar.");
+  }
+  return { booking: data as Booking, previousStart: current.starts_at };
+}
+
+export async function setBookingStatus(id: string, status: "confirmed" | "completed" | "no_show") {
+  const { data, error } = await createAdminClient()
+    .from("bookings")
+    .update({ status, ...(status === "confirmed" ? { cancelled_at: null, cancelled_by: null, cancellation_reason: null } : {}) })
+    .eq("id", id)
+    .select("*")
+    .single();
+  if (error) {
+    if (error.code === EXCLUSION_VIOLATION) {
+      throw new BookingError("SLOT_TAKEN", "No se puede reactivar: el horario ya fue ocupado por otra cita.");
+    }
+    throw new BookingError("SERVER", "No se pudo actualizar el estado.");
+  }
+  return data as Booking;
 }
