@@ -57,3 +57,9 @@ export function formatPhone(phone: string): string {
   }
   return phone;
 }
+
+/**
+ * Fecha "YYYY-MM-DD" (día del calendario, sin hora) → "Sábado, 28 de noviembre de 2026".
+ * Usa el mediodía UTC para que ninguna zona horaria del navegador la corra de día.
+ */
+export const formatLocalDateString = (date: string) => formatDateLong(`${date}T12:00:00Z`);
