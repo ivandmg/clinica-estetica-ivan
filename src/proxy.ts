@@ -37,7 +37,7 @@ export async function proxy(request: NextRequest) {
     login.search = pathname === "/admin" ? "" : `?next=${encodeURIComponent(pathname + request.nextUrl.search)}`;
     return NextResponse.redirect(login);
   }
-  if (user && pathname === "/admin/login") {
+  if (user && pathname === "/admin/login" && !request.nextUrl.searchParams.has("error")) {
     return NextResponse.redirect(new URL("/admin", request.url));
   }
   response.headers.set("X-Robots-Tag", "noindex, nofollow");

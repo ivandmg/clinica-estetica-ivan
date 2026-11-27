@@ -26,6 +26,7 @@ export async function getAdminUser(): Promise<AdminUser | null> {
 /** Para páginas y acciones del panel: redirige al login si no es manager. */
 export async function requireAdmin(): Promise<AdminUser> {
   const admin = await getAdminUser();
-  if (!admin) redirect("/admin/login");
+  // Con sesión pero sin permisos de manager → login con aviso (sin bucles de redirección)
+  if (!admin) redirect("/admin/login?error=sin-permiso");
   return admin;
 }
