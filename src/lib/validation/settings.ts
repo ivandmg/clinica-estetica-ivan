@@ -8,8 +8,9 @@ import { siteConfig } from "@/lib/config/site";
  */
 
 const text = (fallback = "") => z.string().trim().max(5000).catch(fallback).prefault(fallback);
+/** URL absoluta (https://…), ruta del sitio (/images/…) o vacío */
 const optionalUrl = z
-  .union([z.url({ protocol: /^https?$/ }), z.literal("")])
+  .union([z.url({ protocol: /^https?$/ }), z.string().regex(/^\/[^\s]*$/), z.literal("")])
   .catch("")
   .prefault("");
 

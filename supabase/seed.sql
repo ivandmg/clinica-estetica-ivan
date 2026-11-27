@@ -54,13 +54,13 @@ insert into public.settings (
       "eyebrow": "Medicina estética en Santa Cruz",
       "title": "Realzá tu belleza natural, con respaldo médico",
       "subtitle": "Tratamientos faciales, corporales e inyectables diseñados para vos por el Dr. Ivan Melgar y su equipo. Resultados naturales, protocolos seguros y atención personalizada.",
-      "image_url": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1920&q=80"
+      "image_url": "/images/hero.webp"
     },
     "about": {
       "eyebrow": "Sobre nosotros",
       "title": "Una clínica donde la medicina y la estética van de la mano",
       "body": "En Clínica Estética Ivan creemos que la mejor versión de vos es la más natural. Por eso cada tratamiento empieza con una valoración médica, escuchando lo que buscás y analizando tu piel, tus rasgos y tu historia clínica.\n\nEl Dr. Ivan Melgar, médico estético con más de 10 años de experiencia, lidera un equipo que combina técnicas actualizadas, productos certificados y un trato cercano. Trabajamos con protocolos de bioseguridad estrictos y te acompañamos antes, durante y después de cada sesión.",
-      "image_url": "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80",
+      "image_url": "/images/nosotros.webp",
       "highlights": [
         { "value": "+10", "label": "años de experiencia" },
         { "value": "+5.000", "label": "pacientes atendidos" },
@@ -143,7 +143,7 @@ insert into public.professionals (name, slug, title, bio, photo_url, color, sort
   'ivan-melgar',
   'Médico Estético · Director',
   'Médico cirujano con especialización en medicina estética y más de 10 años de experiencia. Se dedica a tratamientos faciales e inyectables —toxina botulínica, ácido hialurónico, bioestimuladores y PRP— con un enfoque en resultados naturales, armonía facial y seguridad del paciente. Se capacita de forma continua en congresos nacionales e internacionales.',
-  'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=800&q=80',
+  '/images/equipo-ivan-melgar.webp',
   '#1D4E87',
   1
 ),
@@ -152,7 +152,7 @@ insert into public.professionals (name, slug, title, bio, photo_url, color, sort
   'carolina-santistevan',
   'Cosmetóloga · Esteticista',
   'Licenciada en cosmetología y estética integral. Especialista en tratamientos faciales y corporales no invasivos: limpiezas profundas, peelings, hidrafacial, microneedling, depilación láser, radiofrecuencia y drenaje linfático. Destaca por su trato cálido y por diseñar rutinas de cuidado en casa para potenciar cada resultado.',
-  'https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=800&q=80',
+  '/images/equipo-carolina-santistevan.webp',
   '#3BA3A8',
   2
 );
@@ -197,7 +197,7 @@ from (values
    array['Diagnóstico profesional de tu tipo de piel', 'Plan personalizado con prioridades y presupuesto', 'Resolución de todas tus dudas antes de decidir'],
    'Una consulta. Se recomienda un control cada 6 a 12 meses.',
    'No requiere cuidados especiales. Traé fotos o la lista de productos que usás si lo deseás.',
-   30, 100, 'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=1200&q=80',
+   30, 100, '/images/consulta-de-valoracion.webp',
    true, 1),
 
   -- FACIAL --------------------------------------------------------------------
@@ -207,7 +207,7 @@ from (values
    array['Piel más limpia, suave y luminosa', 'Reduce puntos negros y brotes', 'Mejora la absorción de tus productos'],
    'Una sesión mensual para mantenimiento.',
    'Evitá maquillaje por 12 horas, no expongas la piel al sol y usá protector solar FPS 50.',
-   60, 180, 'https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=1200&q=80',
+   60, 180, '/images/limpieza-facial-profunda.webp',
    false, 1),
 
   ('facial', 'Hidrafacial', 'hidrafacial',
@@ -216,7 +216,7 @@ from (values
    array['Resultado visible desde la primera sesión', 'Hidratación profunda y efecto glow', 'Sin dolor ni tiempo de recuperación'],
    'Una sesión cada 3 a 4 semanas; ideal un ciclo de 4 a 6 sesiones.',
    'Usá protector solar, evitá exfoliantes y retinoides por 48 horas.',
-   60, 350, 'https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=1200&q=80',
+   60, 350, '/images/hidrafacial.webp',
    true, 2),
 
   ('facial', 'Peeling químico', 'peeling-quimico',
@@ -225,7 +225,7 @@ from (values
    array['Unifica el tono y aclara manchas', 'Afina la textura y reduce poros', 'Estimula la producción de colágeno'],
    'Ciclo de 4 a 6 sesiones, cada 15 a 21 días.',
    'Puede haber descamación leve por 3 a 5 días. Protector solar estricto, sin exfoliar ni depilar la zona por una semana.',
-   45, 300, 'https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=1200&q=80',
+   45, 300, '/images/peeling-quimico.webp',
    false, 3),
 
   ('facial', 'Microneedling (Dermapen)', 'microneedling-dermapen',
@@ -234,7 +234,7 @@ from (values
    array['Mejora cicatrices de acné y poros dilatados', 'Estimula colágeno: piel más firme', 'Potencia la absorción de activos'],
    'Ciclo de 3 a 4 sesiones, una por mes.',
    'Enrojecimiento por 24 a 48 horas. Sin maquillaje por 24 horas, protector solar y evitar sol, piscina y ejercicio intenso por 48 horas.',
-   60, 450, 'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=1200&q=80',
+   60, 450, '/images/microneedling-dermapen.webp',
    false, 4),
 
   ('facial', 'Mesoterapia facial / Skinbooster', 'mesoterapia-facial-skinbooster',
@@ -243,7 +243,7 @@ from (values
    array['Hidratación profunda de larga duración', 'Piel más luminosa y elástica', 'Atenúa líneas finas'],
    'Ciclo de 3 sesiones, cada 3 a 4 semanas; mantenimiento cada 4 a 6 meses.',
    'Pueden aparecer pequeñas pápulas o hematomas que desaparecen en pocos días. Evitar maquillaje por 12 horas y sol directo.',
-   45, 600, 'https://images.unsplash.com/photo-1596755389378-c31d21fd1273?auto=format&fit=crop&w=1200&q=80',
+   45, 600, '/images/mesoterapia-facial-skinbooster.webp',
    false, 5),
 
   ('facial', 'Plasma rico en plaquetas (PRP) facial', 'prp-facial',
@@ -252,7 +252,7 @@ from (values
    array['Rejuvenecimiento natural con tu propio plasma', 'Mejora textura, firmeza y luminosidad', 'Bajo riesgo de reacciones'],
    'Ciclo de 3 sesiones, una por mes; mantenimiento cada 6 meses.',
    'No lavar el rostro por 6 horas, evitar maquillaje por 24 horas, sol y ejercicio intenso por 48 horas.',
-   60, 700, 'https://images.unsplash.com/photo-1614859324967-bdf461a1ce4d?auto=format&fit=crop&w=1200&q=80',
+   60, 700, '/images/prp-facial.webp',
    false, 6),
 
   ('facial', 'Toxina botulínica (3 zonas)', 'toxina-botulinica-3-zonas',
@@ -261,7 +261,7 @@ from (values
    array['Suaviza arrugas de expresión', 'Previene la formación de nuevas líneas', 'Resultado natural y sin tiempo de recuperación'],
    'Efecto de 4 a 6 meses. Se recomienda repetir 2 veces al año.',
    'No acostarse por 4 horas, no masajear la zona ni hacer ejercicio por 24 horas. Control a los 15 días incluido.',
-   30, 1800, 'https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&w=1200&q=80',
+   30, 1800, '/images/toxina-botulinica-3-zonas.webp',
    true, 7),
 
   ('facial', 'Ácido hialurónico en labios (1 ml)', 'acido-hialuronico-labios',
@@ -270,7 +270,7 @@ from (values
    array['Labios hidratados y definidos', 'Volumen armónico y natural', 'Resultado inmediato y reversible'],
    'Duración de 6 a 12 meses según el metabolismo.',
    'Puede haber inflamación y pequeños hematomas por 2 a 5 días. Aplicar frío, evitar besos intensos, calor y ejercicio por 48 horas.',
-   45, 2000, 'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1200&q=80',
+   45, 2000, '/images/acido-hialuronico-labios.webp',
    true, 8),
 
   ('facial', 'Bioestimulador de colágeno', 'bioestimulador-de-colageno',
@@ -279,7 +279,7 @@ from (values
    array['Mejora la flacidez y la firmeza', 'Resultado progresivo y natural', 'Efecto duradero (hasta 18-24 meses)'],
    '1 a 2 sesiones según el caso, separadas por 2 a 3 meses.',
    'Masajear la zona según indicación médica, evitar sol, calor y ejercicio intenso por 48 horas.',
-   45, 2800, 'https://images.unsplash.com/photo-1552693673-1bf958298935?auto=format&fit=crop&w=1200&q=80',
+   45, 2800, '/images/bioestimulador-de-colageno.webp',
    false, 9),
 
   -- CORPORAL ------------------------------------------------------------------
@@ -289,7 +289,7 @@ from (values
    array['Reducción de hasta 90% del vello', 'Adiós a la irritación y los vellos encarnados', 'Sesiones rápidas'],
    'Entre 6 y 8 sesiones, cada 4 a 6 semanas.',
    'Rasurar la zona 24 horas antes. Después, evitar sol, desodorante con alcohol y calor por 48 horas.',
-   20, 150, 'https://images.unsplash.com/photo-1519415387722-a1c3bbef716c?auto=format&fit=crop&w=1200&q=80',
+   20, 150, '/images/depilacion-laser-axilas.webp',
    false, 1),
 
   ('corporal', 'Depilación láser piernas completas', 'depilacion-laser-piernas',
@@ -298,7 +298,7 @@ from (values
    array['Piel suave por más tiempo', 'Menos vellos encarnados y manchas', 'Ahorro de tiempo en tu rutina'],
    'Entre 6 y 8 sesiones, cada 6 a 8 semanas.',
    'Rasurar la zona 24 horas antes. Evitar sol, cremas irritantes y depilación con cera entre sesiones.',
-   60, 600, 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1200&q=80',
+   60, 600, '/images/depilacion-laser-piernas.webp',
    false, 2),
 
   ('corporal', 'Radiofrecuencia corporal', 'radiofrecuencia-corporal',
@@ -307,7 +307,7 @@ from (values
    array['Piel más firme y tonificada', 'Mejora la apariencia de la celulitis', 'Sin dolor ni recuperación'],
    'Ciclo de 8 a 10 sesiones, 1 a 2 por semana.',
    'Hidratate bien, tomá abundante agua y combiná con actividad física para mejores resultados.',
-   45, 250, 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=80',
+   45, 250, '/images/radiofrecuencia-corporal.webp',
    false, 3),
 
   ('corporal', 'Drenaje linfático / masaje reductor', 'drenaje-linfatico-masaje-reductor',
@@ -316,7 +316,7 @@ from (values
    array['Disminuye la hinchazón y la retención de líquidos', 'Mejora la circulación', 'Sensación de ligereza y bienestar'],
    'Ciclo de 10 sesiones, 2 a 3 por semana.',
    'Tomá abundante agua, evitá comidas muy saladas y alcohol el día de la sesión.',
-   60, 200, 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1200&q=80',
+   60, 200, '/images/drenaje-linfatico-masaje-reductor.webp',
    true, 4),
 
   ('corporal', 'Mesoterapia corporal (lipoenzimas)', 'mesoterapia-corporal-lipoenzimas',
@@ -325,7 +325,7 @@ from (values
    array['Reduce grasa localizada', 'Mejora el contorno corporal', 'Procedimiento ambulatorio'],
    'Ciclo de 6 a 8 sesiones, una por semana.',
    'Puede haber sensibilidad y pequeños hematomas. Caminar 30 minutos después de la sesión y mantener buena hidratación.',
-   30, 350, 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1200&q=80',
+   30, 350, '/images/mesoterapia-corporal-lipoenzimas.webp',
    false, 5)
 ) as t(category_slug, name, slug, short_description, description, benefits,
        recommended_sessions, aftercare, duration_minutes, price, image_url,
