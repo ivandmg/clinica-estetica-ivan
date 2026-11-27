@@ -6,7 +6,7 @@ import {
   getSlotsForDate,
 } from "@/lib/availability/service";
 import { pickProfessional } from "@/lib/availability/engine";
-import { generateBookingCode, generateToken, hashToken } from "@/lib/security";
+import { bookingToken, generateBookingCode, hashToken } from "@/lib/security";
 import { localToUtc, toLocalDate } from "@/lib/time";
 import type { BookingRules } from "@/lib/validation/settings";
 import type { Booking } from "@/lib/types";
@@ -129,10 +129,12 @@ export async function createBooking(params: CreateBookingParams): Promise<{ book
 
   for (const professionalId of tryOrder) {
     for (let attempt = 0; attempt < 3; attempt++) {
-      const token = generateToken();
+      const id = crypto.randomUUID();
+      const token = await bookingToken(id);
       const { data, error } = await db
         .from("bookings")
         .insert({
+          id,
           code: generateBookingCode(),
           treatment_id: treatment.id,
           professional_id: professionalId,

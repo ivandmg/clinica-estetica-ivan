@@ -86,6 +86,8 @@ export interface Booking {
   cancelled_by: "customer" | "manager" | null;
   cancellation_reason: string | null;
   reminder_sent_at: string | null;
+  google_event_id: string | null;
+  google_sync_error: string | null;
   created_at: string;
   updated_at: string;
 }
