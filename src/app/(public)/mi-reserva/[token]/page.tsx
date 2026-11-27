@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CalendarPlus, Download, Navigation } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { Toaster } from "@/components/ui/sonner";
 import { Button } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/public/social-icons";
 import { CancelBookingButton } from "@/components/booking/cancel-booking-button";
@@ -132,6 +133,7 @@ export default async function MyBookingPage({ params }: PageProps<"/mi-reserva/[
           </section>
         )}
       </div>
+      <Toaster />
     </div>
   );
 }

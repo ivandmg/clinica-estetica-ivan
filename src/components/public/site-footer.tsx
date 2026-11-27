@@ -78,7 +78,7 @@ export function SiteFooter({ business }: { business: Business }) {
               </li>
             ))}
             <li>
-              <Link href="/reservar" className="font-medium text-white hover:underline">
+              <Link prefetch={false} href="/reservar" className="font-medium text-white hover:underline">
                 Reservar cita
               </Link>
             </li>

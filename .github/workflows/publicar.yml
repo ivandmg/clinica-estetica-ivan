@@ -1,0 +1,75 @@
+# Verifica la calidad del código y publica el sitio en Cloudflare Workers.
+# Se ejecuta en cada cambio en la rama main (y a mano desde la pestaña Actions).
+# Configuración: README → "Publicar en Cloudflare".
+name: Verificar y publicar
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  verificar:
+    name: Verificar (lint, tipos y tests)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx next typegen
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+
+  publicar:
+    name: Publicar en Cloudflare
+    needs: verificar
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    # No intenta publicar hasta que estén configurados los secretos de Cloudflare
+    if: ${{ vars.SITE_URL != '' }}
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      SITE_URL: ${{ vars.SITE_URL }}
+      NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL }}
+      NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      APP_SECRET: ${{ secrets.APP_SECRET }}
+      CRON_SECRET: ${{ secrets.CRON_SECRET }}
+      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      MANAGER_EMAIL: ${{ vars.MANAGER_EMAIL }}
+      EMAIL_PROVIDER: ${{ vars.EMAIL_PROVIDER }}
+      EMAIL_FROM_NAME: ${{ vars.EMAIL_FROM_NAME }}
+      RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Preparar Cloudflare (caché KV y variables)
+        run: node scripts/cf-prepare.mjs
+      - name: Compilar para Cloudflare
+        run: npx opennextjs-cloudflare build
+      - name: Publicar
+        run: npx opennextjs-cloudflare deploy -- --secrets-file .secrets.json
+      - name: Borrar archivo temporal de secretos
+        if: always()
+        run: rm -f .secrets.json
+      - name: Comprobar que el sitio responde
+        run: |
+          sleep 5
+          curl --fail --silent --show-error --retry 5 --retry-delay 5 -o /dev/null "${SITE_URL%/}/"
+          echo "✓ Sitio publicado: $SITE_URL"

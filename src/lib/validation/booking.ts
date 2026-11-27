@@ -1,4 +1,7 @@
 import { z } from "zod";
+
+// Sin eval/new Function: compatible con la política de seguridad (CSP) del sitio.
+z.config({ jitless: true });
 import { siteConfig } from "@/lib/config/site";
 
 /**

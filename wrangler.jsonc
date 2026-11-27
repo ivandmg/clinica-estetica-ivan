@@ -16,16 +16,12 @@
       "service": "clinica-estetica-ivan"
     }
   ],
+  // Caché de páginas en Cloudflare KV (gratis). NO hace falta completar los IDs a mano:
+  // el workflow de GitHub (scripts/cf-prepare.mjs) crea los espacios KV la primera
+  // vez y reemplaza estos marcadores antes de publicar.
   "kv_namespaces": [
-    {
-      // ⭐ Pegá aquí el ID del KV namespace que creás en Cloudflare (ver README)
-      "binding": "NEXT_INC_CACHE_KV",
-      "id": "REEMPLAZAR_CON_EL_ID_DEL_KV"
-    },
-    {
-      "binding": "NEXT_TAG_CACHE_KV",
-      "id": "REEMPLAZAR_CON_EL_ID_DEL_KV"
-    }
+    { "binding": "NEXT_INC_CACHE_KV", "id": "KV_CACHE_ID" },
+    { "binding": "NEXT_TAG_CACHE_KV", "id": "KV_TAGS_ID" }
   ],
   "observability": { "enabled": true }
 }

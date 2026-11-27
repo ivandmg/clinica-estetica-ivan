@@ -16,7 +16,7 @@ export function CtaBand({ cta }: { cta: SiteContent["cta"] }) {
           <h2 className="mx-auto max-w-2xl text-3xl font-semibold text-white sm:text-4xl">{cta.title}</h2>
           {cta.text && <p className="mx-auto mt-4 max-w-xl text-brand-100/90">{cta.text}</p>}
           <Button asChild size="lg" variant="white" className="mt-8">
-            <Link href="/reservar">
+            <Link prefetch={false} href="/reservar">
               <CalendarCheck /> Reservar cita
             </Link>
           </Button>

@@ -22,7 +22,7 @@ const buttonVariants = cva(
         white:
           "bg-white text-brand-900 shadow-sm hover:bg-brand-50 active:scale-[0.98]",
         whatsapp:
-          "bg-[#25D366] text-white shadow-sm hover:bg-[#1ebe5a] active:scale-[0.98]",
+          "bg-[#0B7A55] text-white shadow-sm hover:bg-[#096847] active:scale-[0.98]",
       },
       size: {
         default: "h-10 px-5",

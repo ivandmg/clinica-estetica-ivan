@@ -40,7 +40,7 @@ export function SiteHeader({ whatsappUrl }: { whatsappUrl: string | null }) {
         Saltar al contenido
       </a>
       <div className="container-page flex h-16 items-center justify-between gap-4 sm:h-20">
-        <Link href="/" aria-label="Ir al inicio" className="shrink-0 rounded-md">
+        <Link href="/" className="shrink-0 rounded-md">
           <Logo />
         </Link>
 
@@ -61,7 +61,7 @@ export function SiteHeader({ whatsappUrl }: { whatsappUrl: string | null }) {
 
         <div className="flex items-center gap-2">
           <Button asChild className="hidden sm:inline-flex">
-            <Link href="/reservar">
+            <Link prefetch={false} href="/reservar">
               <CalendarCheck /> Reservar cita
             </Link>
           </Button>
@@ -90,7 +90,7 @@ export function SiteHeader({ whatsappUrl }: { whatsappUrl: string | null }) {
               </nav>
               <div className="mt-auto space-y-3 border-t p-5">
                 <Button asChild size="lg" className="w-full">
-                  <Link href="/reservar" onClick={() => setOpen(false)}>
+                  <Link prefetch={false} href="/reservar" onClick={() => setOpen(false)}>
                     <CalendarCheck /> Reservar cita
                   </Link>
                 </Button>

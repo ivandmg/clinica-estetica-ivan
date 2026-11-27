@@ -30,7 +30,7 @@ export function HowToBook({ howTo }: { howTo: SiteContent["how_to_book"] }) {
         </ol>
         <div className="text-center">
           <Button asChild size="lg">
-            <Link href="/reservar">
+            <Link prefetch={false} href="/reservar">
               <CalendarCheck /> Reservar ahora
             </Link>
           </Button>

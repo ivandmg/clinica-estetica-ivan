@@ -112,7 +112,7 @@ export default async function TreatmentPage({ params }: PageProps<"/tratamientos
             </dl>
             <div className="flex flex-col gap-3 sm:flex-row">
               <Button asChild size="lg" className="flex-1">
-                <Link href={`/reservar?tratamiento=${t.slug}`}>
+                <Link prefetch={false} href={`/reservar?tratamiento=${t.slug}`}>
                   <CalendarCheck /> Reservar este tratamiento
                 </Link>
               </Button>
@@ -208,7 +208,7 @@ export default async function TreatmentPage({ params }: PageProps<"/tratamientos
       {/* Barra fija de reserva en el celular */}
       <div className="sticky bottom-0 z-30 border-t bg-white/95 p-3 pr-20 backdrop-blur sm:hidden">
         <Button asChild size="lg" className="w-full">
-          <Link href={`/reservar?tratamiento=${t.slug}`}>
+          <Link prefetch={false} href={`/reservar?tratamiento=${t.slug}`}>
             <CalendarCheck /> Reservar · {formatPrice(t.price)}
           </Link>
         </Button>

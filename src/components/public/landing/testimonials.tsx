@@ -26,7 +26,7 @@ export function Testimonials({
             >
               <figure className="flex h-full flex-col gap-4 rounded-2xl border bg-white p-6 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <div className="flex gap-0.5" aria-label={`${t.rating} de 5 estrellas`}>
+                  <div className="flex gap-0.5" role="img" aria-label={`${t.rating} de 5 estrellas`}>
                     {Array.from({ length: 5 }, (_, s) => (
                       <Star
                         key={s}

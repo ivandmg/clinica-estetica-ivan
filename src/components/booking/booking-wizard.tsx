@@ -1,18 +1,30 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import dynamic from "next/dynamic";
 import { format, parse } from "date-fns";
 import { ArrowLeft, CalendarX2, Check, Clock, Search, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Calendar } from "@/components/ui/calendar";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { SmartImage } from "@/components/public/smart-image";
 import { formatDuration, formatLocalDateString, formatPrice } from "@/lib/format";
 import { cn } from "@/lib/utils";
-import { CustomerForm } from "./customer-form";
-import { BookingConfirmation, type ConfirmedBooking } from "./booking-confirmation";
+import type { ConfirmedBooking } from "./booking-confirmation";
+
+// Se cargan recién cuando hacen falta (la página inicial pesa menos y abre más rápido)
+const Calendar = dynamic(() => import("@/components/ui/calendar").then((m) => m.Calendar), {
+  ssr: false,
+  loading: () => <Skeleton className="h-96 w-full max-w-md rounded-2xl" />,
+});
+const CustomerForm = dynamic(() => import("./customer-form").then((m) => m.CustomerForm), {
+  ssr: false,
+  loading: () => <Skeleton className="h-[28rem] w-full max-w-xl rounded-2xl" />,
+});
+const BookingConfirmation = dynamic(() => import("./booking-confirmation").then((m) => m.BookingConfirmation), {
+  ssr: false,
+  loading: () => <Skeleton className="mx-auto h-96 w-full max-w-2xl rounded-3xl" />,
+});
 import type { WizardBusiness, WizardSlot, WizardTreatment } from "./types";
 
 const STEPS = ["Tratamiento", "Profesional", "Fecha", "Horario", "Tus datos", "Listo"] as const;
@@ -31,20 +43,30 @@ export function BookingWizard({
   treatments: WizardTreatment[];
   business: WizardBusiness;
 }) {
-  const searchParams = useSearchParams();
-  const initial = treatments.find((t) => t.slug === searchParams.get("tratamiento"));
-
-  const [step, setStep] = useState<Step>(() => (initial ? (initial.professionals.length > 1 ? 1 : 2) : 0));
-  const [treatmentId, setTreatmentId] = useState<string | null>(initial?.id ?? null);
-  const [professionalId, setProfessionalId] = useState<string>(
-    initial && initial.professionals.length === 1 ? initial.professionals[0].id : "any",
-  );
+  // La lista de tratamientos se dibuja en el servidor (carga rápida); si la URL trae
+  // ?tratamiento=…, se preselecciona apenas carga la página.
+  const [step, setStep] = useState<Step>(0);
+  const [treatmentId, setTreatmentId] = useState<string | null>(null);
+  const [professionalId, setProfessionalId] = useState<string>("any");
   const [date, setDate] = useState<string | null>(null);
   const [slot, setSlot] = useState<WizardSlot | null>(null);
   const [confirmed, setConfirmed] = useState<ConfirmedBooking | null>(null);
   const topRef = useRef<HTMLDivElement>(null);
 
   const treatment = treatments.find((t) => t.id === treatmentId) ?? null;
+
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get("tratamiento");
+    const initial = treatments.find((t) => t.slug === slug);
+    if (!initial) return;
+    /* eslint-disable react-hooks/set-state-in-effect -- inicialización única desde la URL */
+    setTreatmentId(initial.id);
+    if (initial.professionals.length === 1) {
+      setProfessionalId(initial.professionals[0].id);
+      setStep(2);
+    } else setStep(1);
+    /* eslint-enable react-hooks/set-state-in-effect */
+  }, [treatments]);
 
   const goTo = useCallback((next: Step) => {
     setStep(next);
@@ -361,12 +383,14 @@ function useAvailability<T>(url: string | null) {
     const controller = new AbortController();
     fetch(url, { signal: controller.signal, cache: "no-store" })
       .then(async (res) => {
-        const body = await res.json();
-        if (!res.ok) throw new Error(body.error ?? "Error");
+        const body = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(body.error ?? "No pudimos consultar los horarios. Intentá de nuevo.");
         setState({ url, data: body as T, error: null });
       })
       .catch((e: Error) => {
-        if (e.name !== "AbortError") setState({ url, data: null, error: e.message });
+        if (e.name === "AbortError") return;
+        const offline = e instanceof TypeError; // sin conexión
+        setState({ url, data: null, error: offline ? "Revisá tu conexión a internet e intentá de nuevo." : e.message });
       });
     return () => controller.abort();
   }, [url, reloadKey]);

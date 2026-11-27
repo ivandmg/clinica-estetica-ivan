@@ -5,7 +5,7 @@ export function AuthCard({ title, subtitle, children }: { title: string; subtitl
   return (
     <main className="flex flex-1 items-center justify-center bg-gradient-to-br from-brand-50 via-white to-brand-100 px-4 py-12">
       <div className="w-full max-w-sm space-y-6">
-        <Link href="/" className="flex justify-center" aria-label="Ir al sitio">
+        <Link href="/" className="flex justify-center">
           <Logo />
         </Link>
         <div className="space-y-5 rounded-2xl border bg-white p-6 shadow-sm sm:p-8">

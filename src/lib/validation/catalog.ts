@@ -1,5 +1,8 @@
 import { z } from "zod";
 
+// Sin eval/new Function: compatible con la política de seguridad (CSP) del sitio.
+z.config({ jitless: true });
+
 const slug = z
   .string()
   .trim()

@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { BookingWizard } from "@/components/booking/booking-wizard";
 import type { WizardTreatment } from "@/components/booking/types";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Toaster } from "@/components/ui/sonner";
 import { getSettings, getTreatments } from "@/lib/data/public";
 
 export const revalidate = 3600;
@@ -36,8 +35,7 @@ export default async function BookingPage() {
           <h1 className="text-4xl font-semibold sm:text-5xl">Reservá tu cita</h1>
           <p className="text-ink-500">Confirmación inmediata. Sin crear cuenta.</p>
         </header>
-        <Suspense fallback={<Skeleton className="h-[30rem] w-full rounded-2xl" />}>
-          <BookingWizard
+        <BookingWizard
             treatments={bookable}
             business={{
               name: business.name,
@@ -49,8 +47,8 @@ export default async function BookingPage() {
               confirmationNote: content.booking.confirmation_note,
             }}
           />
-        </Suspense>
       </div>
+      <Toaster />
     </div>
   );
 }

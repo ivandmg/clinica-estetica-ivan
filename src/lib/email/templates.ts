@@ -48,7 +48,7 @@ function button(href: string, label: string, variant: "primary" | "outline" | "w
   const styles = {
     primary: { bg: C.primary, color: "#ffffff", border: C.primary },
     outline: { bg: "#ffffff", color: C.primary, border: "#BCD6F1" },
-    whatsapp: { bg: "#25D366", color: "#ffffff", border: "#25D366" },
+    whatsapp: { bg: "#0B7A55", color: "#ffffff", border: "#0B7A55" },
   }[variant];
   return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0;width:100%"><tr>
 <td align="center" bgcolor="${styles.bg}" style="border-radius:999px;border:1px solid ${styles.border}">

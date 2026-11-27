@@ -18,12 +18,12 @@ export async function GET(request: NextRequest) {
   const parsed = availabilityQuerySchema.safeParse(Object.fromEntries(request.nextUrl.searchParams));
   if (!parsed.success) return json({ error: "Parámetros inválidos" }, 400);
 
-  const ip = await hashIp(getClientIp(request.headers));
-  if (!(await hitRateLimit(`availability:${ip}`, 120, 600))) {
-    return json({ error: "Demasiadas consultas. Esperá unos minutos." }, 429);
-  }
-
   try {
+    const ip = await hashIp(getClientIp(request.headers));
+    if (!(await hitRateLimit(`availability:${ip}`, 120, 600))) {
+      return json({ error: "Demasiadas consultas. Esperá unos minutos." }, 429);
+    }
+
     const { treatmentId, professionalId, date } = parsed.data;
     const bookable = await getBookableTreatment(treatmentId);
     if (!bookable) return json({ error: "Tratamiento no disponible" }, 404);

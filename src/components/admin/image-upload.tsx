@@ -43,12 +43,23 @@ export function ImageUpload({
         // Sin Web Worker: la librería no descarga nada de CDNs externos
         useWebWorker: false,
       });
+      // Miniatura de 640 px para celulares y tarjetas (la usa src/lib/image-loader.ts)
+      const thumb = await imageCompression(file, {
+        maxWidthOrHeight: 640,
+        maxSizeMB: 0.08,
+        fileType: "image/webp",
+        initialQuality: 0.78,
+        useWebWorker: false,
+      });
       const path = `${folder}/${Date.now()}-${crypto.randomUUID().slice(0, 8)}.webp`;
       const supabase = createBrowserSupabase();
-      const { error } = await supabase.storage
-        .from("images")
-        .upload(path, await compressed.arrayBuffer(), { contentType: "image/webp", cacheControl: "31536000", upsert: false });
-      if (error) throw error;
+      const opts = { contentType: "image/webp", cacheControl: "31536000", upsert: false };
+      const [full, small] = await Promise.all([
+        supabase.storage.from("images").upload(path, await compressed.arrayBuffer(), opts),
+        supabase.storage.from("images").upload(path.replace(/\.webp$/, "-640.webp"), await thumb.arrayBuffer(), opts),
+      ]);
+      if (full.error) throw full.error;
+      if (small.error) throw small.error;
       const { data } = supabase.storage.from("images").getPublicUrl(path);
       onChange(data.publicUrl);
       toast.success(`Imagen subida (${Math.round(compressed.size / 1024)} KB)`);

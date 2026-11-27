@@ -20,8 +20,9 @@ export function SmartImage({
   /** "dark" para imágenes sobre fondos azules (ej. el hero) */
   fallbackTone?: "light" | "dark";
 }) {
-  const [failed, setFailed] = useState(false);
-  if (!src || failed) {
+  // 0 = variante optimizada, 1 = original (si faltaba la variante), 2 = respaldo de marca
+  const [attempt, setAttempt] = useState(0);
+  if (!src || attempt >= 2) {
     return (
       <div
         role="img"
@@ -42,5 +43,15 @@ export function SmartImage({
       </div>
     );
   }
-  return <Image src={src} alt={alt} className={className} onError={() => setFailed(true)} {...props} />;
+  return (
+    <Image
+      key={attempt}
+      src={src}
+      alt={alt}
+      className={className}
+      unoptimized={attempt === 1}
+      onError={() => setAttempt((a) => a + 1)}
+      {...props}
+    />
+  );
 }

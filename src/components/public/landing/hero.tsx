@@ -25,17 +25,17 @@ export function Hero({ hero }: { hero: SiteContent["hero"] }) {
               <Sparkles className="size-3.5 text-brand-200" /> {hero.eyebrow}
             </p>
           )}
-          <h1 className="animate-fade-up text-[2.6rem] leading-[1.05] font-semibold text-white [animation-delay:80ms] sm:text-6xl lg:text-7xl">
+          <h1 className="text-[2.6rem] leading-[1.05] font-semibold text-white sm:text-6xl lg:text-7xl">
             {hero.title}
           </h1>
           {hero.subtitle && (
-            <p className="max-w-xl animate-fade-up text-base leading-relaxed text-brand-50/90 [animation-delay:160ms] sm:text-lg">
+            <p className="max-w-xl text-base leading-relaxed text-brand-50/90 sm:text-lg">
               {hero.subtitle}
             </p>
           )}
           <div className="flex animate-fade-up flex-col gap-3 pt-2 [animation-delay:240ms] sm:flex-row">
             <Button asChild size="lg" variant="white">
-              <Link href="/reservar">
+              <Link prefetch={false} href="/reservar">
                 <CalendarCheck /> Reservar cita
               </Link>
             </Button>
